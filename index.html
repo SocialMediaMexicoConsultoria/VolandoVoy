@@ -906,6 +906,7 @@ window.dataLayer=window.dataLayer||[];
     var v=function(n){var el=f.elements[n];return el?(el.value||'').trim():'';};
     var payload={contactName:v('name'),contactEmail:v('email'),contactPhone:phone(v('phone')),data:{destino:v('destino'),mensaje:v('mensaje'),acepta_aviso:'Sí',origen:'Formulario web volandovoy.com.mx'}};
     function done(){
+      try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'generate_lead',form_name:'contacto',destino:payload.data.destino});}catch(x){}
       f.innerHTML='<h2></h2><p>Recibimos tu solicitud. Un asesor de Volando Voy te contactará en menos de 24 horas.</p><p style="margin-top:14px">¿Prefieres escribirnos ya? <a href="https://wa.me/525534242486" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">WhatsApp +52 55 3424 2486</a></p>';
       f.querySelector('h2').textContent='¡Gracias, '+(payload.contactName.split(' ')[0]||'')+'!';
     }
