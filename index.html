@@ -892,6 +892,30 @@ window.dataLayer=window.dataLayer||[];
 })();
 </script>
 
+<script>
+(function(){
+  var URL_WH='https://paymegpt.com/api/webhooks/flow/10674/20d9bc4f0ffe9a78daccf4cf1da0ce5588d478de239704dc6d851a39aa26e3c1';
+  var f=document.getElementById('vv-form-contacto');if(!f)return;
+  function phone(v){v=(v||'').trim();if(!v)return '';var d=v.replace(/[^\d+]/g,'');if(d.charAt(0)!=='+'){d=d.replace(/\D/g,'');if(d.length===10)d='52'+d;d='+'+d;}return d;}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();e.stopImmediatePropagation();
+    if(f.checkValidity&&!f.checkValidity()){f.reportValidity&&f.reportValidity();return;}
+    var btn=f.querySelector('button[type=submit]'),old=btn?btn.textContent:'';
+    if(btn&&btn.disabled)return;
+    if(btn){btn.disabled=true;btn.textContent='Enviando…';}
+    var v=function(n){var el=f.elements[n];return el?(el.value||'').trim():'';};
+    var payload={contactName:v('name'),contactEmail:v('email'),contactPhone:phone(v('phone')),data:{destino:v('destino'),mensaje:v('mensaje'),acepta_aviso:'Sí',origen:'Formulario web volandovoy.com.mx'}};
+    function done(){
+      f.innerHTML='<h2></h2><p>Recibimos tu solicitud. Un asesor de Volando Voy te contactará en menos de 24 horas.</p><p style="margin-top:14px">¿Prefieres escribirnos ya? <a href="https://wa.me/525534242486" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">WhatsApp +52 55 3424 2486</a></p>';
+      f.querySelector('h2').textContent='¡Gracias, '+(payload.contactName.split(' ')[0]||'')+'!';
+    }
+    window.fetch(URL_WH,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(function(result){if(!result||result.success!==true)throw new Error('Solicitud no confirmada');done();})
+      .catch(function(){if(btn){btn.disabled=false;btn.textContent=old;}alert('No pudimos confirmar tu solicitud. Escríbenos por WhatsApp al +52 55 3424 2486.');});
+  },true);
+})();
+</script>
 <script src="https://app.jugodelimon.com.mx/widget.js" data-widget="96546739" async></script>
 </body>
 </html>
